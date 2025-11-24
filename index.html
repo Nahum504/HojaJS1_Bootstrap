@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Hoja JS #1 - Ejercicios Interactivos</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+  <!-- Tu CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container py-4 app-wrap">
+  <header class="glass p-4 mb-4 text-white">
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+      <div>
+        <h1 class="h3 mb-1">Ejercicios JavaScript</h1>
+        <p class="mb-0 text-white-50">
+          Interfaz Bootstrap, con ejecución interactiva por ejercicio.
+        </p>
+      </div>
+      <div class="text-md-end">
+        <span class="badge badge-cat me-2">UVG Altiplano</span>
+        <span class="badge text-bg-dark">Intro a Programación Web</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="accordion" id="accJS">
+
+    <!-- ================== SALIDAS A PANTALLA ================== -->
+    <div class="accordion-item glass mb-3">
+      <h2 class="accordion-header">
+        <button class="accordion-button collapsed bg-transparent text-white" data-bs-toggle="collapse" data-bs-target="#secSalida">
+          Salidas a pantalla (6)
+        </button>
+      </h2>
+      <div id="secSalida" class="accordion-collapse collapse" data-bs-parent="#accJS">
+        <div class="accordion-body">
+
+          <div class="row g-3">
+            <!-- S1 -->
+            <div class="col-12 col-md-6">
+              <div class="card exercise-card">
+                <div class="card-header">Salida 1: Mensaje de bienvenida en consola</div>
+                <div class="card-body">
+                  <p class="mini-help">Muestra un mensaje en la consola.</p>
+                  <button class="btn btn-primary btn-run" onclick="run('salida1')">Ejecutar</button>
+                  <div id="out-salida1" class="output mt-3"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- S2 -->
+            <div class="col-12 col-md-6">
+              <div class="card exercise-card">
+                <div class="card-header">Salida 2: Suma de dos números</div>
+                <div class="card-body">
+                  <div class="row g-2">
+                    <div class="col"><input id="salida2-a" type="number" class="form-control" placeholder="Número 1"></div>
+                    <div class="col"><input id="salida2-b" type="number" class="form-control" placeholder="Número 2"></div>
+                  </div>
+                  <button class="btn btn-primary btn-run mt-2" onclick="run('salida2')">Ejecutar</button>
+                  <div id="out-salida2" class="output mt-3"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- S3 -->
+            <div class="col-12 col-md-6">
+              <div class="card exercise-card">
+                <div class="card-header">Salida 3: Pedir nombre con prompt y saludar con alert</div>
+                <div class="card-body">
+                  <p class="mini-help">Usa prompt y alert (como pide la hoja).</p>
+                  <button class="btn btn-primary btn-run" onclick="run('salida3')">Ejecutar</button>
+                  <div id="out-salida3" class="output mt-3"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- S4 -->
+            <div class="col-12 col-md-6">
+              <div class="card exercise-card">
+                <div class="card-header">Salida 4: Mostrar valor de variable en consola</div>
+                <div class="card-body">
+                  <button class="btn btn-primary btn-run" onclick="run('salida4')">Ejecutar</button>
+                  <div id="out-salida4" class="output mt-3"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- S5 -->
+            <div class="col-12 col-md-6">
+              <div class="card exercise-card">
+                <div class="card-header">Salida 5: Fecha actual con Date() en alert</div>
+                <div class="card-body">
+                  <button class="btn btn-primary btn-run" onclick="run('salida5')">Ejecutar</button>
+                  <div id="out-salida5" class="output mt-3"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- S6 -->
+            <div class="col-12 col-md-6">
+              <div class="card exercise-card">
+                <div class="card-header">Salida 6: "Hola, Mundo" con document.write()</div>
+                <div class="card-body">
+                  <p class="mini-help">Se escribe dentro del recuadro de salida en vez de reemplazar toda la página.</p>
+                  <button class="btn btn-primary btn-run" onclick="run('salida6')">Ejecutar</button>
+                  <div id="out-salida6" class="output mt-3"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ================== VARIABLES ================== -->
+    <div class="accordion-item glass mb-3">
+      <h2 class="accordion-header">
+        <button class="accordion-button collapsed bg-transparent text-white" data-bs-toggle="collapse" data-bs-target="#secVariables">
+          Variables (6)
+        </button>
+      </h2>
+      <div id="secVariables" class="accordion-collapse collapse" data-bs-parent="#accJS">
+        <div class="accordion-body">
+          <div class="row g-3">
+
+            <div class="col-12 col-md-6">
+              <div class="card exercise-card">
+                <div class="card-header">Variables 1: nombre, edad, ciudad en consola</div>
+                <div class="card-body">
+                  <button class="btn btn-primary btn-run" onclick="run('var1')">Ejecutar</button>
+                  <div id="out-var1" class="output mt-3"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <div class="card exercise-card">
+                <div class="card-header">Variables 2: valor de pi</div>
+                <div class="card-body">
+                  <button class="btn btn-primary btn-run" onclick="run('var2')">Ejecutar</button>
+                  <div id="out-var2" class="output mt-3"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <div class="card exercise-card">
+                <div class="card-header">Variables 3: número + string en una línea</div>
+                <div class="card-body">
+                  <button class="btn btn-primary btn-run" onclick="run('var3')">Ejecutar</button>
+                  <div id="out-var3" class="output mt-3"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <div class="card exercise-card">
+                <div class="card-header">Variables 4: multiplicar y guardar</div>
+                <div class="card-body">
+                  <div class="row g-2">
+                    <div class="col"><input id="var4-a" type="number" class="form-control" placeholder="A"></div>
+                    <div class="col"><input id="var4-b" type="number" class="form-control" placeholder="B"></div>
+                  </div>
+                  <button class="btn btn-primary btn-run mt-2" onclick="run('var4')">Ejecutar</button>
+                  <div id="out-var4" class="output mt-3"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <div class="card exercise-card">
+                <div class="card-header">Variables 5: pedir edad y mostrar frase</div>
+                <div class="card-body">
+                  <button class="btn btn-primary btn-run" onclick="run('var5')">Ejecutar</button>
+                  <div id="out-var5" class="output mt-3"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <div class="card exercise-card">
+                <div class="card-header">Variables 6: nombre + apellido</div>
+                <div class="card-body">
+                  <button class="btn btn-primary btn-run" onclick="run('var6')">Ejecutar</button>
+                  <div id="out-var6" class="output mt-3"></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================== FUNCIONES ================== -->
+    <div class="accordion-item glass mb-3">
+      <h2 class="accordion-header">
+        <button class="accordion-button collapsed bg-transparent text-white" data-bs-toggle="collapse" data-bs-target="#secFunciones">
+          Funciones (6)
+        </button>
+      </h2>
+      <div id="secFunciones" class="accordion-collapse collapse" data-bs-parent="#accJS">
+        <div class="accordion-body">
+
+          <div class="row g-3">
+
+            <div class="col-12 col-md-6">
+              <div class="card exercise-card">
+                <div class="card-header">Función 1: sumar dos números</div>
+                <div class="card-body">
+                  <div class="row g-2">
+                    <div class="col"><input id="fun1-a" type="number" class="form-control" placeholder="A"></div>
+                    <div class="col"><input id="fun1-b" type="number" class="form-control" placeholder="B"></div>
+                  </div>
+                  <button class="btn btn-primary btn-run mt-2" onclick="run('fun1')">Ejecutar</button>
+                  <div id="out-fun1" class="output mt-3"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <div class="card exercise-card">
+                <div class="card-header">Función 2: saludar en consola</div>
+                <div class="card-body">
+                  <input id="fun2-n" type="text" class="form-control" placeholder="Nombre">
+                  <button class="btn btn-primary btn-run mt-2" onclick="run('fun2')">Ejecutar</button>
+                  <div id="out-fun2" class="output mt-3"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <div class="card exercise-card">
+                <div class="card-header">Función 3: área de un círculo</div>
+                <div class="card-body">
+                  <input id="fun3-r" type="number" class="form-control" placeholder="Radio">
+                  <button class="btn btn-primary btn-run mt-2" onclick="run('fun3')">Ejecutar</button>
+                  <div id="out-fun3" class="output mt-3"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <div class="card exercise-card">
+                <div class="card-header">Función 4: mayor de dos números</div>
+                <div class="card-body">
+                  <div class="row g-2">
+                    <div class="col"><input id="fun4-a" type="number" class="form-control" placeholder="A"></div>
+                    <div class="col"><input id="fun4-b" type="number" class="form-control" placeholder="B"></div>
+                  </div>
+                  <button class="btn btn-primary btn-run mt-2" onclick="run('fun4')">Ejecutar</button>
+                  <div id="out-fun4" class="output mt-3"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <div class="card exercise-card">
+                <div class="card-header">Función 5: par o impar (true/false)</div>
+                <div class="card-body">
+                  <input id="fun5-n" type="number" class="form-control" placeholder="Número">
+                  <button class="btn btn-primary btn-run mt-2" onclick="run('fun5')">Ejecutar</button>
+                  <div id="out-fun5" class="output mt-3"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <div class="card exercise-card">
+                <div class="card-header">Función 6: promedio de array</div>
+                <div class="card-body">
+                  <input id="fun6-arr" type="text" class="form-control" placeholder="Ej: 10,20,30">
+                  <button class="btn btn-primary btn-run mt-2" onclick="run('fun6')">Ejecutar</button>
+                  <div id="out-fun6" class="output mt-3"></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ================== ESTRUCTURAS CONDICIONALES ================== -->
+    <div class="accordion-item glass mb-3">
+      <h2 class="accordion-header">
+        <button class="accordion-button collapsed bg-transparent text-white" data-bs-toggle="collapse" data-bs-target="#secEstruct">
+          Estructuras condicionales (6)
+        </button>
+      </h2>
+      <div id="secEstruct" class="accordion-collapse collapse" data-bs-parent="#accJS">
+        <div class="accordion-body">
+          <div class="row g-3">
+
+            <div class="col-12 col-md-6">
+              <div class="card exercise-card">
+                <div class="card-header">EC 1: aprobado (>=60)</div>
+                <div class="card-body">
+                  <input id="ec1" type="number" class="form-control" placeholder="Calificación">
+                  <button class="btn btn-primary btn-run mt-2" onclick="run('ec1')">Ejecutar</button>
+                  <div id="out-ec1" class="output mt-3"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <div class="card exercise-card">
+                <div class="card-header">EC 2: positivo/negativo/cero (if else)</div>
+                <div class="card-body">
+                  <input id="ec2" type="number" class="form-control" placeholder="Número">
+                  <button class="btn btn-primary btn-run mt-2" onclick="run('ec2')">Ejecutar</button>
+                  <div id="out-ec2" class="output mt-3"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <div class="card exercise-card">
+                <div class="card-header">EC 3: día semana (1-7 switch)</div>
+                <div class="card-body">
+                  <input id="ec3" type="number" class="form-control" placeholder="1 a 7">
+                  <button class="btn btn-primary btn-run mt-2" onclick="run('ec3')">Ejecutar</button>
+                  <div id="out-ec3" class="output mt-3"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <div class="card exercise-card">
+                <div class="card-header">EC 4: mayor de 2 (ternario)</div>
+                <div class="card-body">
+                  <div class="row g-2">
+                    <div class="col"><input id="ec4a" type="number" class="form-control" placeholder="A"></div>
+                    <div class="col"><input id="ec4b" type="number" class="form-control" placeholder="B"></div>
+                  </div>
+                  <button class="btn btn-primary btn-run mt-2" onclick="run('ec4')">Ejecutar</button>
+                  <div id="out-ec4" class="output mt-3"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <div class="card exercise-card">
+                <div class="card-header">EC 5: mayor de edad (if else)</div>
+                <div class="card-body">
+                  <input id="ec5" type="number" class="form-control" placeholder="Edad">
+                  <button class="btn btn-primary btn-run mt-2" onclick="run('ec5')">Ejecutar</button>
+                  <div id="out-ec5" class="output mt-3"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <div class="card exercise-card">
+                <div class="card-header">EC 6: divisible por 3, 5 o ambos (switch)</div>
+                <div class="card-body">
+                  <input id="ec6" type="number" class="form-control" placeholder="Número">
+                  <button class="btn btn-primary btn-run mt-2" onclick="run('ec6')">Ejecutar</button>
+                  <div id="out-ec6" class="output mt-3"></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================== CONDICIONALES IF (5) ================== -->
+    <div class="accordion-item glass mb-3">
+      <h2 class="accordion-header">
+        <button class="accordion-button collapsed bg-transparent text-white" data-bs-toggle="collapse" data-bs-target="#secIf">
+          Condicionales - if (5)
+        </button>
+      </h2>
+      <div id="secIf" class="accordion-collapse collapse" data-bs-parent="#accJS">
+        <div class="accordion-body">
+          <div class="row g-3">
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">IF 1: número mayor que 10</div>
+              <div class="card-body">
+                <input id="if1" type="number" class="form-control" placeholder="Número">
+                <button class="btn btn-primary btn-run mt-2" onclick="run('if1')">Ejecutar</button>
+                <div id="out-if1" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">IF 2: edad mayor de 18</div>
+              <div class="card-body">
+                <input id="if2" type="number" class="form-control" placeholder="Edad">
+                <button class="btn btn-primary btn-run mt-2" onclick="run('if2')">Ejecutar</button>
+                <div id="out-if2" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">IF 3: calificación > 50 = Aprobado</div>
+              <div class="card-body">
+                <input id="if3" type="number" class="form-control" placeholder="0-100">
+                <button class="btn btn-primary btn-run mt-2" onclick="run('if3')">Ejecutar</button>
+                <div id="out-if3" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">IF 4: verificar positivo</div>
+              <div class="card-body">
+                <input id="if4" type="number" class="form-control" placeholder="Número">
+                <button class="btn btn-primary btn-run mt-2" onclick="run('if4')">Ejecutar</button>
+                <div id="out-if4" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">IF 5: mayor de dos</div>
+              <div class="card-body">
+                <div class="row g-2">
+                  <div class="col"><input id="if5a" type="number" class="form-control" placeholder="A"></div>
+                  <div class="col"><input id="if5b" type="number" class="form-control" placeholder="B"></div>
+                </div>
+                <button class="btn btn-primary btn-run mt-2" onclick="run('if5')">Ejecutar</button>
+                <div id="out-if5" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================== IF ELSE (5) ================== -->
+    <div class="accordion-item glass mb-3">
+      <h2 class="accordion-header">
+        <button class="accordion-button collapsed bg-transparent text-white" data-bs-toggle="collapse" data-bs-target="#secIfElse">
+          Condicionales - if else (5)
+        </button>
+      </h2>
+      <div id="secIfElse" class="accordion-collapse collapse" data-bs-parent="#accJS">
+        <div class="accordion-body">
+          <div class="row g-3">
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">IF ELSE 1: frío (<20) o calor</div>
+              <div class="card-body">
+                <input id="ife1" type="number" class="form-control" placeholder="Temperatura">
+                <button class="btn btn-primary btn-run mt-2" onclick="run('ife1')">Ejecutar</button>
+                <div id="out-ife1" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">IF ELSE 2: menor o mayor de edad</div>
+              <div class="card-body">
+                <input id="ife2" type="number" class="form-control" placeholder="Edad">
+                <button class="btn btn-primary btn-run mt-2" onclick="run('ife2')">Ejecutar</button>
+                <div id="out-ife2" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">IF ELSE 3: par o impar</div>
+              <div class="card-body">
+                <input id="ife3" type="number" class="form-control" placeholder="Número">
+                <button class="btn btn-primary btn-run mt-2" onclick="run('ife3')">Ejecutar</button>
+                <div id="out-ife3" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">IF ELSE 4: aprobado (>=60)</div>
+              <div class="card-body">
+                <input id="ife4" type="number" class="form-control" placeholder="Calificación">
+                <button class="btn btn-primary btn-run mt-2" onclick="run('ife4')">Ejecutar</button>
+                <div id="out-ife4" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">IF ELSE 5: positivo/negativo/cero</div>
+              <div class="card-body">
+                <input id="ife5" type="number" class="form-control" placeholder="Número">
+                <button class="btn btn-primary btn-run mt-2" onclick="run('ife5')">Ejecutar</button>
+                <div id="out-ife5" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================== SWITCH (5) ================== -->
+    <div class="accordion-item glass mb-3">
+      <h2 class="accordion-header">
+        <button class="accordion-button collapsed bg-transparent text-white" data-bs-toggle="collapse" data-bs-target="#secSwitch">
+          Condicionales - switch (5)
+        </button>
+      </h2>
+      <div id="secSwitch" class="accordion-collapse collapse" data-bs-parent="#accJS">
+        <div class="accordion-body">
+          <div class="row g-3">
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">SW 1: día semana (1-7)</div>
+              <div class="card-body">
+                <input id="sw1" type="number" class="form-control" placeholder="1 a 7">
+                <button class="btn btn-primary btn-run mt-2" onclick="run('sw1')">Ejecutar</button>
+                <div id="out-sw1" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">SW 2: letra A/B/C -> Excelente/Bien/Regular</div>
+              <div class="card-body">
+                <input id="sw2" type="text" class="form-control" placeholder="A, B o C">
+                <button class="btn btn-primary btn-run mt-2" onclick="run('sw2')">Ejecutar</button>
+                <div id="out-sw2" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">SW 3: mes (1-12)</div>
+              <div class="card-body">
+                <input id="sw3" type="number" class="form-control" placeholder="1 a 12">
+                <button class="btn btn-primary btn-run mt-2" onclick="run('sw3')">Ejecutar</button>
+                <div id="out-sw3" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">SW 4: número par o impar</div>
+              <div class="card-body">
+                <input id="sw4" type="number" class="form-control" placeholder="Número">
+                <button class="btn btn-primary btn-run mt-2" onclick="run('sw4')">Ejecutar</button>
+                <div id="out-sw4" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">SW 5: semáforo (verde/amarillo/rojo)</div>
+              <div class="card-body">
+                <input id="sw5" type="text" class="form-control" placeholder="verde, amarillo o rojo">
+                <button class="btn btn-primary btn-run mt-2" onclick="run('sw5')">Ejecutar</button>
+                <div id="out-sw5" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================== TERNARIO (5) ================== -->
+    <div class="accordion-item glass mb-3">
+      <h2 class="accordion-header">
+        <button class="accordion-button collapsed bg-transparent text-white" data-bs-toggle="collapse" data-bs-target="#secTern">
+          Operador ternario (5)
+        </button>
+      </h2>
+      <div id="secTern" class="accordion-collapse collapse" data-bs-parent="#accJS">
+        <div class="accordion-body">
+          <div class="row g-3">
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">T 1: mayor/menor de edad</div>
+              <div class="card-body">
+                <input id="t1" type="number" class="form-control" placeholder="Edad">
+                <button class="btn btn-primary btn-run mt-2" onclick="run('t1')">Ejecutar</button>
+                <div id="out-t1" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">T 2: par o impar</div>
+              <div class="card-body">
+                <input id="t2" type="number" class="form-control" placeholder="Número">
+                <button class="btn btn-primary btn-run mt-2" onclick="run('t2')">Ejecutar</button>
+                <div id="out-t2" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">T 3: mayor de 2 números</div>
+              <div class="card-body">
+                <div class="row g-2">
+                  <div class="col"><input id="t3a" type="number" class="form-control" placeholder="A"></div>
+                  <div class="col"><input id="t3b" type="number" class="form-control" placeholder="B"></div>
+                </div>
+                <button class="btn btn-primary btn-run mt-2" onclick="run('t3')">Ejecutar</button>
+                <div id="out-t3" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">T 4: temperatura calor/frío</div>
+              <div class="card-body">
+                <input id="t4" type="number" class="form-control" placeholder="Temperatura">
+                <button class="btn btn-primary btn-run mt-2" onclick="run('t4')">Ejecutar</button>
+                <div id="out-t4" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">T 5: puede votar (>=18)</div>
+              <div class="card-body">
+                <input id="t5" type="number" class="form-control" placeholder="Año de nacimiento">
+                <button class="btn btn-primary btn-run mt-2" onclick="run('t5')">Ejecutar</button>
+                <div id="out-t5" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================== CICLOS (6) ================== -->
+    <div class="accordion-item glass mb-3">
+      <h2 class="accordion-header">
+        <button class="accordion-button collapsed bg-transparent text-white" data-bs-toggle="collapse" data-bs-target="#secCiclos">
+          Ciclos (for, while, do while) (6)
+        </button>
+      </h2>
+      <div id="secCiclos" class="accordion-collapse collapse" data-bs-parent="#accJS">
+        <div class="accordion-body">
+          <div class="row g-3">
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">C 1: números 1-10 (for)</div>
+              <div class="card-body">
+                <button class="btn btn-primary btn-run" onclick="run('c1')">Ejecutar</button>
+                <div id="out-c1" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">C 2: suma 1-100 (while)</div>
+              <div class="card-body">
+                <button class="btn btn-primary btn-run" onclick="run('c2')">Ejecutar</button>
+                <div id="out-c2" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">C 3: tabla de multiplicar (for)</div>
+              <div class="card-body">
+                <input id="c3" type="number" class="form-control" placeholder="Número">
+                <button class="btn btn-primary btn-run mt-2" onclick="run('c3')">Ejecutar</button>
+                <div id="out-c3" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">C 4: primeros 10 pares (while)</div>
+              <div class="card-body">
+                <button class="btn btn-primary btn-run" onclick="run('c4')">Ejecutar</button>
+                <div id="out-c4" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">C 5: pedir números hasta negativo (do while)</div>
+              <div class="card-body">
+                <button class="btn btn-primary btn-run" onclick="run('c5')">Ejecutar</button>
+                <div id="out-c5" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">C 6: contar 'a' en palabra (for)</div>
+              <div class="card-body">
+                <input id="c6" type="text" class="form-control" placeholder="Palabra">
+                <button class="btn btn-primary btn-run mt-2" onclick="run('c6')">Ejecutar</button>
+                <div id="out-c6" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================== OBJETOS / ARRAYS / ARRAYS OBJETOS ================== -->
+    <div class="accordion-item glass mb-3">
+      <h2 class="accordion-header">
+        <button class="accordion-button collapsed bg-transparent text-white" data-bs-toggle="collapse" data-bs-target="#secObjetos">
+          Objetos, Arrays y Arrays de Objetos (18)
+        </button>
+      </h2>
+      <div id="secObjetos" class="accordion-collapse collapse" data-bs-parent="#accJS">
+        <div class="accordion-body">
+          <div class="row g-3">
+
+            <!-- OBJETOS 6 -->
+            <div class="col-12">
+              <h3 class="section-title h5 mt-1">Objetos (6)</h3>
+            </div>
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">O 1: objeto persona</div>
+              <div class="card-body">
+                <button class="btn btn-primary btn-run" onclick="run('o1')">Ejecutar</button>
+                <div id="out-o1" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">O 2: objeto coche + método descripción</div>
+              <div class="card-body">
+                <button class="btn btn-primary btn-run" onclick="run('o2')">Ejecutar</button>
+                <div id="out-o2" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">O 3: rectángulo área</div>
+              <div class="card-body">
+                <button class="btn btn-primary btn-run" onclick="run('o3')">Ejecutar</button>
+                <div id="out-o3" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">O 4: libro descripción</div>
+              <div class="card-body">
+                <button class="btn btn-primary btn-run" onclick="run('o4')">Ejecutar</button>
+                <div id="out-o4" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">O 5: usuario verifica contraseña</div>
+              <div class="card-body">
+                <button class="btn btn-primary btn-run" onclick="run('o5')">Ejecutar</button>
+                <div id="out-o5" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">O 6: gato con método</div>
+              <div class="card-body">
+                <button class="btn btn-primary btn-run" onclick="run('o6')">Ejecutar</button>
+                <div id="out-o6" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+            <!-- ARRAYS 6 -->
+            <div class="col-12">
+              <h3 class="section-title h5 mt-4">Arrays (6)</h3>
+            </div>
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">A 1: 5 números primer y último</div>
+              <div class="card-body">
+                <button class="btn btn-primary btn-run" onclick="run('a1')">Ejecutar</button>
+                <div id="out-a1" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">A 2: 5 ciudades, mostrar segunda</div>
+              <div class="card-body">
+                <button class="btn btn-primary btn-run" onclick="run('a2')">Ejecutar</button>
+                <div id="out-a2" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">A 3: pedir 5 números y sumar</div>
+              <div class="card-body">
+                <button class="btn btn-primary btn-run" onclick="run('a3')">Ejecutar</button>
+                <div id="out-a3" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">A 4: recorrer 5 palabras</div>
+              <div class="card-body">
+                <button class="btn btn-primary btn-run" onclick="run('a4')">Ejecutar</button>
+                <div id="out-a4" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">A 5: pedir 5 nombres y mostrar array</div>
+              <div class="card-body">
+                <button class="btn btn-primary btn-run" onclick="run('a5')">Ejecutar</button>
+                <div id="out-a5" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">A 6: pedir 10 números y contar >50</div>
+              <div class="card-body">
+                <button class="btn btn-primary btn-run" onclick="run('a6')">Ejecutar</button>
+                <div id="out-a6" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+            <!-- ARRAYS DE OBJETOS 6 -->
+            <div class="col-12">
+              <h3 class="section-title h5 mt-4">Arrays de objetos (6)</h3>
+            </div>
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">AO 1: 3 personas, mostrar nombres</div>
+              <div class="card-body">
+                <button class="btn btn-primary btn-run" onclick="run('ao1')">Ejecutar</button>
+                <div id="out-ao1" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">AO 2: 5 coches, mostrar modelos</div>
+              <div class="card-body">
+                <button class="btn btn-primary btn-run" onclick="run('ao2')">Ejecutar</button>
+                <div id="out-ao2" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">AO 3: productos precio > 100</div>
+              <div class="card-body">
+                <button class="btn btn-primary btn-run" onclick="run('ao3')">Ejecutar</button>
+                <div id="out-ao3" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">AO 4: alumnos aprobados >=60</div>
+              <div class="card-body">
+                <button class="btn btn-primary btn-run" onclick="run('ao4')">Ejecutar</button>
+                <div id="out-ao4" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">AO 5: libros, mostrar títulos</div>
+              <div class="card-body">
+                <button class="btn btn-primary btn-run" onclick="run('ao5')">Ejecutar</button>
+                <div id="out-ao5" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+            <div class="col-12 col-md-6"><div class="card exercise-card">
+              <div class="card-header">AO 6: películas descripción</div>
+              <div class="card-body">
+                <button class="btn btn-primary btn-run" onclick="run('ao6')">Ejecutar</button>
+                <div id="out-ao6" class="output mt-3"></div>
+              </div>
+            </div></div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /accordion -->
+</div><!-- /container -->
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- JS -->
+<script src="js/app.js"></script>
+
+</body>
+</html>
